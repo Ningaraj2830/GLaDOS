@@ -9,6 +9,7 @@ from app.api.v1.endpoints import (
     achievements,
     certifications,
     preferences,
+    opportunities,
 )
 
 api_router = APIRouter()
@@ -21,3 +22,4 @@ api_router.include_router(experiences.router, prefix="/experiences", tags=["expe
 api_router.include_router(achievements.router, prefix="/achievements", tags=["achievements"])
 api_router.include_router(certifications.router, prefix="/certifications", tags=["certifications"])
 api_router.include_router(preferences.router, prefix="/preferences", tags=["preferences"])
+api_router.include_router(opportunities.router, prefix="/opportunities", tags=["opportunities"])

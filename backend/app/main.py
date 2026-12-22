@@ -11,6 +11,9 @@ from app.api.v1.api import api_router
 
 setup_logging()
 
+from app.ai.service import configure_ai_from_env
+configure_ai_from_env()
+
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
