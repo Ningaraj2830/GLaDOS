@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLaDOS - Form Assistant</title>
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body class="dark">
+  <div class="popup-container">
+    <header>
+      <div class="logo">
+        <div class="logo-icon"></div>
+        <h1>GLaDOS</h1>
+      </div>
+      <div id="status-badge" class="badge status-pending">Connecting...</div>
+    </header>
+
+    <main id="app">
+      <!-- Profile Selection -->
+      <section id="profile-section" class="hidden">
+        <label for="profile-select">Select Profile</label>
+        <select id="profile-select">
+          <option value="" disabled selected>Choose a profile</option>
+        </select>
+      </section>
+
+      <!-- Connection Error -->
+      <section id="error-section" class="hidden">
+        <div class="error-msg">Cannot connect to GLaDOS backend.</div>
+        <p>Make sure the backend is running at <span class="url">http://127.0.0.1:8000</span></p>
+        <button id="retry-btn" class="btn btn-secondary">Retry</button>
+      </section>
+
+      <!-- Main Action Area -->
+      <section id="actions-section" class="hidden">
+        <button id="detect-btn" class="btn btn-primary">Scan Form for <span id="current-profile-name">...</span></button>
+      </section>
+
+      <!-- Scan Results / Form Preview -->
+      <section id="results-section" class="hidden">
+        <h3>Detected Fields</h3>
+        <div id="fields-list" class="fields-container">
+          <!-- Fields will be injected here -->
+        </div>
+        <div class="actions">
+          <button id="fill-btn" class="btn btn-primary">Fill selected fields</button>
+          <button id="cancel-btn" class="btn btn-secondary">Clear Results</button>
+        </div>
+      </section>
+
+      <div id="loading" class="hidden">
+        <div class="spinner"></div>
+        <p id="loading-text">Scanning...</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>Version 0.1.0 (local-first)</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
